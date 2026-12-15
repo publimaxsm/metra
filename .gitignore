@@ -1,0 +1,6 @@
+node_modules
+.next
+.metra-pgdata
+.env
+*.log
+.DS_Store

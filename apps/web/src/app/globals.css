@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg-hueso: #F3ECE0;
+  --fg-espresso: #2A211A;
+  --accent-camel: #C69C6D;
+  --surface-duna: #E2D3B8;
+  --surface-paper: #FDFBF7;
+  --surface-raised: #EBE2D2;
+  --surface-espresso-raised: #3A2F26;
+  --text-secondary: #5A4E42;
+  --text-muted: #7A6C5D;
+  --border-hairline: rgba(42, 33, 26, 0.12);
+  --border-hairline-strong: rgba(42, 33, 26, 0.22);
+  --lopa-verde-fg: #245B3F;
+  --lopa-verde-bg: #E5F0E9;
+  --lopa-ambar-fg: #945B12;
+  --lopa-ambar-bg: #F9EEDB;
+  --lopa-rojo-fg: #9E2F24;
+  --lopa-rojo-bg: #F9E4E1;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-hueso);
+    color: var(--fg-espresso);
+    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-spartan), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg-espresso);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 50;
+  border-radius: 8px;
+  background-color: var(--fg-espresso);
+  color: var(--bg-hueso);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* Emil Kowalski tactile feedback and purposeful enter transitions */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile-surface:hover:not(:disabled) {
+    background-color: var(--surface-raised);
+  }
+}
+
+.metra-enter {
+  animation: metra-rise 280ms var(--ease-out) both;
+}
+
+@keyframes metra-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.safe-top-pad {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(env(safe-area-inset-bottom), 20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metra-enter {
+    animation: fade-only 160ms ease both;
+  }
+  .btn-tactile {
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .btn-tactile:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #2A211A !important;
+  }
+}

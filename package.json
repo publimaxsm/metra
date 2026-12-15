@@ -1,0 +1,20 @@
+{
+  "name": "metra-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "METRA: Modelo Eficiente de Trazabilidad y Respuesta Automatizada — Gobernación del Estado Falcón (UCAB-CAF)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @metra/web run dev",
+    "build": "npm --workspace @metra/web run build",
+    "start": "npm --workspace @metra/web run start",
+    "typecheck": "npm --workspace @metra/web run typecheck",
+    "db:seed": "npm --workspace @metra/db run seed"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

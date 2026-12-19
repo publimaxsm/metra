@@ -89,7 +89,7 @@ export function OacDashboardClient({ user }: { user: SessionUser }) {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A] lg:flex-row">
+    <div className="bg-terra-grid flex min-h-dvh flex-col text-[#2A211A] lg:flex-row">
       <InstitutionalSidebar
         area="oac"
         userName={user.nombre}

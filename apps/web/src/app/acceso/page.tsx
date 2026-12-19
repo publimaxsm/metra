@@ -76,7 +76,7 @@ export default function AccesoInstitucionalPage() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A] lg:flex-row">
+    <div className="bg-terra-grid flex min-h-dvh flex-col text-[#2A211A] lg:flex-row">
       {/* Panel izquierdo Espresso (1:1 con FigCraft Vista 7) */}
       <aside className="flex flex-col justify-between gap-8 bg-[#2A211A] p-7 text-[#F3ECE0] lg:w-[480px] lg:shrink-0 lg:p-12 xl:w-[540px]">
         <Link href="/" aria-label="Volver al inicio METRA">

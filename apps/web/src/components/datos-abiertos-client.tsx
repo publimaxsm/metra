@@ -38,7 +38,7 @@ export function DatosAbiertosClient() {
     : 412;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A]">
+    <div className="bg-terra-grid flex min-h-dvh flex-col text-[#2A211A]">
       <PublicNavbar />
 
       <main

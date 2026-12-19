@@ -197,7 +197,7 @@ export default function RadicacionPwaPage() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A]">
+    <div className="bg-terra-grid flex min-h-dvh flex-col text-[#2A211A]">
       <PublicNavbar />
 
       <main
@@ -207,6 +207,9 @@ export default function RadicacionPwaPage() {
         {/* Columna izquierda: contexto claro y acceso rápido */}
         <section className="flex flex-col gap-7 lg:w-[560px] lg:shrink-0">
           <div className="flex flex-col gap-4">
+            <p className="text-[15px] text-[#5A4E42] sm:text-[16px]">
+              <strong className="font-bold">OAC</strong> · Gobernación del Estado Falcón
+            </p>
             <h1 className="text-[34px] font-bold leading-[1.2] text-[#2A211A] sm:text-[42px] lg:text-[46px]">
               <span className="text-[#C69C6D]">Radica</span> tu trámite desde cualquier municipio.
             </h1>
@@ -218,7 +221,7 @@ export default function RadicacionPwaPage() {
           </div>
 
           <div className="border-t border-[#2A211A]/12 pt-7">
-            <p className="text-[15px] font-semibold text-[#5A4E42] sm:text-[17px]">
+            <p className="text-[15px] font-semibold text-[#5A4E42] sm:text-[16px]">
               ¿Ya tienes un código CUS?
             </p>
             <Link
@@ -227,7 +230,7 @@ export default function RadicacionPwaPage() {
             >
               Consultar trámite con código CUS
             </Link>
-            <p className="mt-4 text-[14px] text-[#5A4E42] sm:text-[15px]">
+            <p className="mt-4 text-[15px] text-[#5A4E42] sm:text-[16px]">
               Ejemplo activo:{" "}
               <span className="font-medium text-[#2A211A]">
                 FAL-2026-894A2C

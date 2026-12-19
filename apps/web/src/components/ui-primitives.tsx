@@ -62,14 +62,6 @@ export function PublicNavbar() {
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-[#2A211A]/10 bg-[#FDFBF7]/95 backdrop-blur-sm safe-top-pad">
-      <div className="border-b border-[#2A211A]/10 bg-[#F3ECE0]">
-        <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-1 px-4 py-2.5 text-center text-xs text-[#5A4E42] sm:flex-row sm:px-8 sm:text-left lg:px-10">
-          <span>OAC · Gobernación del Estado Falcón</span>
-          <span className="text-[11px] text-[#5A4E42]/80">
-            METRA · Ventanilla Digital Interoperable
-          </span>
-        </div>
-      </div>
       <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between px-4 sm:px-8 lg:px-10">
         <div className="flex items-center">
           <Link
@@ -77,7 +69,7 @@ export function PublicNavbar() {
             className="flex items-center rounded-lg py-1 focus-visible:outline-2"
             aria-label="Inicio METRA"
           >
-            <MetraLogo variant="espresso" height={18} />
+            <MetraLogo variant="espresso" height={18} className="h-[15px] w-auto sm:h-[18px]" />
           </Link>
         </div>
 
@@ -190,7 +182,7 @@ export function PublicFooter() {
   return (
     <footer
       aria-label="Pie institucional"
-      className="no-print mt-auto h-14 border-t border-[#2A211A]/10 bg-[#F3ECE0] safe-bottom-pad"
+      className="no-print mt-auto h-14 border-t border-[#2A211A]/10 bg-transparent safe-bottom-pad"
     />
   );
 }

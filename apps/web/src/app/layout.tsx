@@ -50,7 +50,7 @@ export default function RootLayout({
       lang="es-VE"
       className={`${montserrat.variable} ${ibmMono.variable}`}
     >
-      <body className="min-h-dvh bg-[#F3ECE0] text-[#2A211A] selection:bg-[#C69C6D]/35">
+      <body className="bg-terra-grid min-h-dvh text-[#2A211A] selection:bg-[#C69C6D]/35">
         <a href="#main-content" className="skip-link">
           Saltar al contenido principal
         </a>

@@ -108,6 +108,15 @@
   }
 }
 
+.bg-terra-grid {
+  background-color: var(--bg-hueso);
+  background-image:
+    linear-gradient(to right, rgba(42, 33, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 33, 26, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: top center;
+}
+
 .surface-card {
   box-shadow: 0 1px 2px rgba(42, 33, 26, 0.04);
 }
@@ -166,8 +175,10 @@
 }
 
 @media print {
-  body {
-    background: #ffffff !important;
+  body,
+  .bg-terra-grid {
+    background-image: none !important;
+    background-color: #ffffff !important;
   }
   .no-print {
     display: none !important;

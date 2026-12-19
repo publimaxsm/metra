@@ -62,7 +62,7 @@ export function PublicNavbar() {
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-[#2A211A]/10 bg-[#FDFBF7]/95 backdrop-blur-sm safe-top-pad">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between px-4 sm:px-8 lg:px-10">
         <div className="flex items-center">
           <Link
             href="/"
@@ -180,10 +180,10 @@ export function PublicNavbar() {
 
 export function PublicFooter() {
   return (
-    <footer className="no-print mt-auto border-t border-[#2A211A]/10 py-5 safe-bottom-pad">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-1.5 px-4 text-center text-xs text-[#5A4E42] sm:flex-row sm:px-8 sm:text-left lg:px-12">
+    <footer className="no-print mt-auto border-t border-[#2A211A]/10 py-6 safe-bottom-pad sm:pb-10">
+      <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-1.5 px-4 text-center text-xs text-[#5A4E42] sm:flex-row sm:px-8 sm:text-left lg:px-10">
         <span>OAC · Gobernación del Estado Falcón</span>
-        <span className="font-mono text-[11px] text-[#5A4E42]/80">
+        <span className="text-[11px] text-[#5A4E42]/85">
           METRA · Ventanilla Digital Interoperable
         </span>
       </div>

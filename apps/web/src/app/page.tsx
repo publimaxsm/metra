@@ -10,7 +10,6 @@ import {
   Lock,
   Paperclip,
   RefreshCw,
-  Search,
 } from "lucide-react";
 import {
   FALCON_MUNICIPALITIES,
@@ -203,37 +202,36 @@ export default function RadicacionPwaPage() {
 
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col justify-center gap-8 px-4 py-8 sm:px-8 lg:flex-row lg:items-center lg:gap-16 lg:py-12"
+        className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center gap-10 px-4 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-10 lg:py-12"
       >
         {/* Columna izquierda: contexto claro y acceso rápido */}
-        <section className="flex flex-col gap-6 lg:w-[400px] lg:shrink-0">
-          <div className="flex flex-col gap-3">
-            <h1 className="text-[32px] font-medium leading-[1.08] text-[#2A211A] sm:text-[40px]">
-              Radica tu trámite desde cualquier municipio
+        <section className="flex flex-col gap-7 lg:w-[560px] lg:shrink-0">
+          <div className="flex flex-col gap-4">
+            <h1 className="text-[36px] font-normal leading-[1.12] text-[#2A211A] sm:text-[46px] lg:text-[52px]">
+              <span className="font-bold text-[#C69C6D]">Radica</span> tu trámite desde cualquier municipio.
             </h1>
-            <p className="max-w-[40ch] text-[15px] leading-relaxed text-[#5A4E42]">
+            <p className="max-w-[46ch] text-[17px] leading-[1.55] text-[#5A4E42] sm:text-[20px]">
               Sin cuentas ni gestores. En menos de un minuto recibes tu Código
               Único de Seguimiento (CUS) con código QR verificable y sello
               criptográfico.
             </p>
           </div>
 
-          <div className="border-t border-[#2A211A]/12 pt-5">
-            <p className="text-xs font-medium text-[#5A4E42]">
+          <div className="border-t border-[#2A211A]/12 pt-7">
+            <p className="text-[15px] font-semibold text-[#5A4E42] sm:text-[17px]">
               ¿Ya tienes un código CUS?
             </p>
             <Link
               href="/seguimiento?cus=FAL-2026-894A2C"
-              className="btn-tactile mt-3 inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-4 text-[13px] font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
+              className="btn-tactile btn-primary-dark mt-4 inline-flex h-14 items-center justify-center rounded-[14px] bg-[#2A211A] px-6 text-[15px] font-bold text-[#F3ECE0] hover:bg-[#3A2F26]"
             >
-              <Search className="size-4 text-[#5A4E42]" strokeWidth={1.5} />
               Consultar trámite con código CUS
             </Link>
-            <p className="mt-2.5 text-xs text-[#5A4E42]">
+            <p className="mt-4 text-[14px] text-[#5A4E42] sm:text-[15px]">
               Ejemplo activo:{" "}
-              <code className="font-mono font-medium text-[#2A211A]">
+              <span className="font-medium text-[#2A211A]">
                 FAL-2026-894A2C
-              </code>
+              </span>
             </p>
           </div>
 
@@ -283,7 +281,7 @@ export default function RadicacionPwaPage() {
         </section>
 
         {/* Columna derecha: Formulario PWA paso a paso */}
-        <section className="metra-enter surface-card w-full max-w-[560px] flex-1 rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7] p-6 sm:p-8">
+        <section className="metra-enter surface-card w-full max-w-[560px] flex-1 rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7] p-6 sm:p-8 lg:w-[560px] lg:flex-none">
           {/* Indicador de pasos + firma de estado vivo */}
           <div className="mb-6 flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-2" aria-hidden="true">
@@ -292,7 +290,7 @@ export default function RadicacionPwaPage() {
                   key={idx}
                   className={cn(
                     "h-1 rounded-full transition-colors duration-200",
-                    idx <= step ? "bg-[#2A211A]" : "bg-[#E2D3B8]"
+                    idx <= step ? "bg-[#C69C6D]" : "bg-[#E2D3B8]"
                   )}
                 />
               ))}
@@ -381,7 +379,7 @@ export default function RadicacionPwaPage() {
                         className={cn(
                           "btn-tactile h-10 rounded-lg px-2 text-[13px]",
                           active
-                            ? "btn-primary-dark bg-[#2A211A] font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
+                            ? "bg-[#C69C6D] font-semibold text-[#F3ECE0] hover:bg-[#BA8F5F]"
                             : "border border-[#2A211A]/15 bg-[#F3ECE0]/70 text-[#2A211A] hover:bg-[#EBE2D2]"
                         )}
                       >
@@ -419,7 +417,7 @@ export default function RadicacionPwaPage() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="btn-tactile btn-primary-dark mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
+                className="btn-tactile btn-primary-dark mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-[15px] font-bold text-[#F3ECE0] hover:bg-[#3A2F26]"
               >
                 Continuar al detalle
                 <ArrowRight className="size-4" strokeWidth={1.5} />
@@ -520,7 +518,7 @@ export default function RadicacionPwaPage() {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="btn-tactile btn-primary-dark inline-flex h-11 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-4 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
+                  className="btn-tactile btn-primary-dark inline-flex h-11 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-4 text-[15px] font-bold text-[#F3ECE0] hover:bg-[#3A2F26]"
                 >
                   Continuar a datos de contacto
                   <ArrowRight className="size-4" strokeWidth={1.5} />
@@ -640,7 +638,7 @@ export default function RadicacionPwaPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-tactile btn-primary-dark inline-flex h-12 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26] disabled:opacity-60"
+                  className="btn-tactile btn-primary-dark inline-flex h-12 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-[15px] font-bold text-[#F3ECE0] hover:bg-[#3A2F26] disabled:opacity-60"
                 >
                   <CheckCircle2 className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
                   {submitting

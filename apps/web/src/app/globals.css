@@ -111,9 +111,9 @@
 .bg-terra-grid {
   background-color: var(--bg-hueso);
   background-image:
-    linear-gradient(to right, rgba(42, 33, 26, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(42, 33, 26, 0.045) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(to right, rgba(42, 33, 26, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 33, 26, 0.038) 1px, transparent 1px);
+  background-size: 12px 12px;
   background-position: top center;
 }
 

@@ -20,7 +20,7 @@ import {
   type PqrsType,
   type TramiteMateria,
 } from "@metra/crypto";
-import { PublicNavbar } from "@/components/ui-primitives";
+import { PublicFooter, PublicNavbar } from "@/components/ui-primitives";
 import {
   enqueueOfflineTramite,
   flushOfflineQueue,
@@ -199,12 +199,12 @@ export default function RadicacionPwaPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F3ECE0] text-[#2A211A]">
-      <PublicNavbar subtitle="OAC · Gobernación del Estado Falcón" />
+    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A]">
+      <PublicNavbar />
 
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-4 py-6 safe-bottom-pad sm:px-8 lg:flex-row lg:items-start lg:gap-10 lg:py-10"
+        className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 lg:flex-row lg:items-start lg:gap-10 lg:py-10"
       >
         {/* Columna izquierda: contexto claro y acceso rápido */}
         <section className="flex flex-col gap-5 lg:w-[380px] lg:shrink-0 lg:pt-4">
@@ -660,6 +660,8 @@ export default function RadicacionPwaPage() {
           </form>
         </section>
       </main>
+
+      <PublicFooter />
     </div>
   );
 }

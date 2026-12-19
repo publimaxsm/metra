@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { PublicNavbar } from "@/components/ui-primitives";
+import { PublicFooter, PublicNavbar } from "@/components/ui-primitives";
 
 interface OpenApiSpec {
   openapi: string;
@@ -21,12 +21,12 @@ export default function ApiDocsPage() {
   }, []);
 
   return (
-    <div className="min-h-dvh bg-[#F3ECE0] text-[#2A211A]">
-      <PublicNavbar subtitle="Especificación OpenAPI 3.1 · Norma MIO-CNTI" />
+    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A]">
+      <PublicNavbar />
 
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-4 py-8 safe-bottom-pad sm:px-8"
+        className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col gap-6 px-4 py-8 sm:px-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -73,6 +73,8 @@ export default function ApiDocsPage() {
             : null}
         </div>
       </main>
+
+      <PublicFooter />
     </div>
   );
 }

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, Lock, Search, ShieldCheck } from "lucide-react";
 import type { LopaEvaluation, TramiteFase } from "@metra/crypto";
-import { PublicNavbar } from "@/components/ui-primitives";
+import { PublicFooter, PublicNavbar } from "@/components/ui-primitives";
 import { cn, formatShortDateUtc } from "@/lib/utils";
 
 interface TrackingEvent {
@@ -108,12 +108,12 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
   const currentIdx = data ? stageIndex(data.fase) : 0;
 
   return (
-    <div className="min-h-dvh bg-[#F3ECE0] text-[#2A211A]">
-      <PublicNavbar subtitle="Consulta pública en tiempo real" />
+    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A]">
+      <PublicNavbar />
 
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[680px] flex-col gap-5 px-4 py-6 safe-bottom-pad sm:py-10"
+        className="mx-auto flex w-full max-w-[680px] flex-1 flex-col gap-5 px-4 py-6 sm:py-10"
       >
         <div className="flex flex-col gap-1">
           <h1 className="text-[26px] font-semibold leading-tight text-[#2A211A] sm:text-[32px]">
@@ -323,6 +323,8 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
           </div>
         ) : null}
       </main>
+
+      <PublicFooter />
     </div>
   );
 }

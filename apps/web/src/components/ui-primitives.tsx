@@ -54,26 +54,21 @@ const PUBLIC_LINKS = [
   { href: "/api-docs", label: "API OpenAPI" },
 ];
 
-export function PublicNavbar({ subtitle }: { subtitle?: string }) {
+export function PublicNavbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-[#2A211A]/10 bg-[#FDFBF7]/95 backdrop-blur-sm safe-top-pad">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center">
           <Link
             href="/"
-            className="flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2"
+            className="flex items-center rounded-lg py-1 focus-visible:outline-2"
             aria-label="Inicio METRA"
           >
             <MetraLogo variant="espresso" height={18} />
           </Link>
-          {subtitle ? (
-            <span className="hidden text-[13px] text-[#5A4E42] sm:inline">
-              {subtitle}
-            </span>
-          ) : null}
         </div>
 
         <nav
@@ -171,6 +166,19 @@ export function PublicNavbar({ subtitle }: { subtitle?: string }) {
         </nav>
       ) : null}
     </header>
+  );
+}
+
+export function PublicFooter() {
+  return (
+    <footer className="no-print mt-auto border-t border-[#2A211A]/10 py-5 safe-bottom-pad">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-1.5 px-4 text-center text-xs text-[#5A4E42] sm:flex-row sm:px-8 sm:text-left lg:px-12">
+        <span>OAC · Gobernación del Estado Falcón</span>
+        <span className="font-mono text-[11px] text-[#5A4E42]/80">
+          METRA · Ventanilla Digital Interoperable
+        </span>
+      </div>
+    </footer>
   );
 }
 

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import type { LopaEvaluation } from "@metra/crypto";
 import { MetraLogo } from "@/components/metra-logo";
-import { LopaBadge, PublicNavbar } from "@/components/ui-primitives";
+import { LopaBadge, PublicFooter, PublicNavbar } from "@/components/ui-primitives";
 import { formatShortDateUtc } from "@/lib/utils";
 
 interface ComprobanteData {
@@ -70,12 +70,12 @@ export function ComprobanteClient({ cus }: { cus: string }) {
     : "#";
 
   return (
-    <div className="min-h-dvh bg-[#F3ECE0] text-[#2A211A]">
-      <PublicNavbar subtitle="Comprobante digital certificado" />
+    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A]">
+      <PublicNavbar />
 
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[540px] flex-col gap-5 px-4 py-6 safe-bottom-pad sm:py-10"
+        className="mx-auto flex w-full max-w-[540px] flex-1 flex-col gap-5 px-4 py-6 sm:py-10"
       >
         <div className="no-print flex items-center justify-between">
           <Link
@@ -224,6 +224,8 @@ export function ComprobanteClient({ cus }: { cus: string }) {
           </div>
         )}
       </main>
+
+      <PublicFooter />
     </div>
   );
 }

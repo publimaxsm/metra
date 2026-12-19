@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Download, FileCode2 } from "lucide-react";
-import { PublicNavbar } from "@/components/ui-primitives";
+import { PublicFooter, PublicNavbar } from "@/components/ui-primitives";
 import { cn } from "@/lib/utils";
 
 interface DatosAbiertosPayload {
@@ -38,12 +38,12 @@ export function DatosAbiertosClient() {
     : 412;
 
   return (
-    <div className="min-h-dvh bg-[#F3ECE0] text-[#2A211A]">
-      <PublicNavbar subtitle="Datos Abiertos · Falcón" />
+    <div className="flex min-h-dvh flex-col bg-[#F3ECE0] text-[#2A211A]">
+      <PublicNavbar />
 
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[1360px] flex-col gap-6 px-4 py-7 safe-bottom-pad sm:px-8 lg:px-12 lg:py-9"
+        className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col gap-6 px-4 py-7 sm:px-8 lg:px-12 lg:py-9"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -221,6 +221,8 @@ export function DatosAbiertosClient() {
           </article>
         </section>
       </main>
+
+      <PublicFooter />
     </div>
   );
 }

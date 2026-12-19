@@ -207,10 +207,10 @@ export default function RadicacionPwaPage() {
         {/* Columna izquierda: contexto claro y acceso rápido */}
         <section className="flex flex-col gap-7 lg:w-[560px] lg:shrink-0">
           <div className="flex flex-col gap-4">
-            <h1 className="text-[36px] font-normal leading-[1.12] text-[#2A211A] sm:text-[46px] lg:text-[52px]">
-              <span className="font-bold text-[#C69C6D]">Radica</span> tu trámite desde cualquier municipio.
+            <h1 className="text-[34px] font-bold leading-[1.2] text-[#2A211A] sm:text-[42px] lg:text-[46px]">
+              <span className="text-[#C69C6D]">Radica</span> tu trámite desde cualquier municipio.
             </h1>
-            <p className="max-w-[46ch] text-[17px] leading-[1.55] text-[#5A4E42] sm:text-[20px]">
+            <p className="max-w-[54ch] text-[15px] leading-[1.7] text-[#5A4E42] sm:text-[16px]">
               Sin cuentas ni gestores. En menos de un minuto recibes tu Código
               Único de Seguimiento (CUS) con código QR verificable y sello
               criptográfico.
@@ -223,7 +223,7 @@ export default function RadicacionPwaPage() {
             </p>
             <Link
               href="/seguimiento?cus=FAL-2026-894A2C"
-              className="btn-tactile btn-primary-dark mt-4 inline-flex h-14 items-center justify-center rounded-[14px] bg-[#2A211A] px-6 text-[15px] font-bold text-[#F3ECE0] hover:bg-[#3A2F26]"
+              className="btn-tactile btn-primary-dark mt-4 inline-flex h-[52px] w-full items-center justify-center rounded-[14px] bg-[#2A211A] px-6 text-[15px] font-bold text-[#F3ECE0] hover:bg-[#3A2F26] sm:w-[395px] sm:text-[16px]"
             >
               Consultar trámite con código CUS
             </Link>

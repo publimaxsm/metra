@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, League_Spartan, Manrope } from "next/font/google";
+import { IBM_Plex_Mono, Montserrat } from "next/font/google";
 import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
 
-const spartan = League_Spartan({
+const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-spartan",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -55,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-VE"
-      className={`${spartan.variable} ${manrope.variable} ${ibmMono.variable}`}
+      className={`${montserrat.variable} ${ibmMono.variable}`}
     >
       <body className="min-h-dvh bg-[#F3ECE0] text-[#2A211A] selection:bg-[#C69C6D]/35">
         <a href="#main-content" className="skip-link">

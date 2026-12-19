@@ -27,14 +27,14 @@
   body {
     background-color: var(--bg-hueso);
     color: var(--fg-espresso);
-    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   h1 {
-    font-family: var(--font-spartan), system-ui, sans-serif;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -42,7 +42,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-spartan), system-ui, sans-serif;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
     letter-spacing: 0;
     text-wrap: balance;
   }

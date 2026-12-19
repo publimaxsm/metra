@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
+  ArrowRight,
   BarChart3,
   ChevronDown,
   FileCode2,
@@ -107,10 +108,15 @@ export function PublicNavbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/acceso"
-            className="btn-tactile hidden h-9 items-center gap-2 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-3.5 text-[13px] font-medium text-[#2A211A] hover:bg-[#EBE2D2] sm:inline-flex"
+            className="group btn-tactile btn-primary-dark hidden h-9 items-center gap-2 rounded-[10px] bg-[#2A211A] px-4 text-[13px] font-medium text-[#F3ECE0] shadow-[0_1px_2px_rgba(42,33,26,0.12),inset_0_1px_0_rgba(255,255,255,0.12)] hover:bg-[#3A2F26] sm:inline-flex"
           >
-            <ShieldCheck className="size-4 text-[#5A4E42]" strokeWidth={1.5} />
+            <ShieldCheck className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
             Acceso OAC
+            <ArrowRight
+              className="size-3.5 text-[#E2D3B8] transition-transform duration-150 group-hover:translate-x-0.5"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
           </Link>
 
           <button
@@ -159,9 +165,11 @@ export function PublicNavbar() {
             <Link
               href="/acceso"
               onClick={() => setMenuOpen(false)}
-              className="mt-1 rounded-lg bg-[#2A211A] px-3 py-2.5 text-center text-sm font-semibold text-[#F3ECE0]"
+              className="btn-tactile btn-primary-dark mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#2A211A] px-3 py-2.5 text-center text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
             >
+              <ShieldCheck className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
               Acceso institucional OAC
+              <ArrowRight className="size-3.5 text-[#E2D3B8]" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
         </nav>

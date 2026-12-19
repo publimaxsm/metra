@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
   BarChart3,
+  ChevronDown,
   FileCode2,
   FileText,
   Inbox,
@@ -85,16 +86,16 @@ export function PublicNavbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative py-1 text-sm transition-colors duration-150",
+                  "relative inline-flex h-14 items-center text-sm transition-colors duration-150",
                   active
-                    ? "font-semibold text-[#2A211A]"
+                    ? "font-medium text-[#2A211A]"
                     : "text-[#5A4E42] hover:text-[#2A211A]"
                 )}
               >
                 {item.label}
                 {active ? (
                   <span
-                    className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-[#C69C6D]"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-[#C69C6D]"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -106,7 +107,7 @@ export function PublicNavbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/acceso"
-            className="btn-tactile hidden items-center gap-1.5 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-3.5 py-2 text-[13px] font-medium text-[#2A211A] hover:bg-[#EBE2D2] sm:inline-flex"
+            className="btn-tactile hidden h-9 items-center gap-2 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-3.5 text-[13px] font-medium text-[#2A211A] hover:bg-[#EBE2D2] sm:inline-flex"
           >
             <ShieldCheck className="size-4 text-[#5A4E42]" strokeWidth={1.5} />
             Acceso OAC
@@ -120,9 +121,9 @@ export function PublicNavbar() {
             className="btn-tactile inline-flex size-10 items-center justify-center rounded-[10px] border border-[#2A211A]/15 bg-[#F3ECE0] text-[#2A211A] md:hidden"
           >
             {menuOpen ? (
-              <X className="size-4" strokeWidth={1.75} />
+              <X className="size-4" strokeWidth={1.5} />
             ) : (
-              <Menu className="size-4" strokeWidth={1.75} />
+              <Menu className="size-4" strokeWidth={1.5} />
             )}
           </button>
         </div>
@@ -180,6 +181,20 @@ export function PublicFooter() {
       </div>
     </footer>
   );
+}
+
+export function SelectChevron() {
+  return (
+    <ChevronDown
+      className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-[#5A4E42]"
+      strokeWidth={1.5}
+      aria-hidden="true"
+    />
+  );
+}
+
+export function SkeletonBlock({ className }: { className?: string }) {
+  return <div aria-hidden="true" className={cn("skeleton-block", className)} />;
 }
 
 interface SidebarProps {
@@ -272,8 +287,8 @@ export function InstitutionalSidebar({
           </span>
         </div>
 
-        <nav aria-label="Panel institucional" className="flex flex-col gap-1">
-          <p className="px-3 pb-1 text-[11px] font-semibold text-[#A89C8E]">
+        <nav aria-label="Panel institucional" className="mt-1 flex flex-col gap-1">
+          <p className="px-3 pb-2 pt-2 text-[11px] font-medium text-[#A89C8E]">
             {area === "oac" ? "Operación regional" : "Ente descentralizado piloto"}
           </p>
           {navItems.map((item) => {
@@ -286,16 +301,16 @@ export function InstitutionalSidebar({
                 className={cn(
                   "btn-tactile flex h-9 items-center justify-between rounded-lg px-3 text-[13px]",
                   active
-                    ? "border border-[#F3ECE0]/15 bg-[#3A2F26] font-semibold text-[#F3ECE0]"
+                    ? "border border-[#F3ECE0]/15 bg-[#3A2F26] font-medium text-[#F3ECE0]"
                     : "text-[#E2D3B8] hover:bg-[#3A2F26]/60"
                 )}
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
+                  <Icon className="size-4 shrink-0 text-[#C69C6D]" strokeWidth={1.5} />
                   {item.label}
                 </span>
                 {typeof item.count === "number" ? (
-                  <span className="font-mono text-xs font-semibold text-[#C69C6D] tabular-nums">
+                  <span className="font-mono text-xs font-medium text-[#C69C6D] tabular-nums">
                     {item.count}
                   </span>
                 ) : null}
@@ -305,9 +320,9 @@ export function InstitutionalSidebar({
         </nav>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3">
-        <div className="rounded-[10px] border border-[#F3ECE0]/15 bg-[#3A2F26] p-3.5">
-          <p className="truncate text-[13px] font-semibold text-[#F3ECE0]">
+      <div className="mt-6 flex flex-col gap-3 border-t border-[#F3ECE0]/12 pt-4">
+        <div className="px-1">
+          <p className="truncate text-[13px] font-medium text-[#F3ECE0]">
             {userName}
           </p>
           <p className="mt-0.5 truncate font-mono text-[11px] text-[#C69C6D]">
@@ -321,7 +336,7 @@ export function InstitutionalSidebar({
           disabled={loggingOut}
           className="btn-tactile flex h-9 items-center justify-center gap-2 rounded-lg border border-[#F3ECE0]/20 bg-transparent px-3 text-xs font-medium text-[#E2D3B8] hover:bg-[#3A2F26]"
         >
-          <LogOut className="size-3.5" strokeWidth={1.5} />
+          <LogOut className="size-4" strokeWidth={1.5} />
           {loggingOut ? "Cerrando sesión..." : "Cerrar sesión segura"}
         </button>
       </div>

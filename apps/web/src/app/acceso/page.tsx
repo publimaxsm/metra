@@ -83,22 +83,24 @@ export default function AccesoInstitucionalPage() {
           <MetraLogo variant="hueso" height={20} />
         </Link>
 
-        <div className="flex flex-col gap-4">
-          <p className="font-mono text-[11px] font-semibold tracking-wide text-[#C69C6D]">
-            GOBERNACIÓN DEL ESTADO FALCÓN · OAC CORO
-          </p>
-          <h1 className="text-[28px] font-semibold leading-[1.15] text-[#F3ECE0] sm:text-[32px]">
+        <div className="flex flex-col gap-3">
+          <h1 className="text-[30px] font-medium leading-[1.12] text-[#F3ECE0] sm:text-[36px]">
             De la caja negra a la caja de cristal
           </h1>
-          <p className="text-[15px] leading-relaxed text-[#E2D3B8]">
+          <p className="max-w-[40ch] text-[15px] leading-relaxed text-[#E2D3B8]">
             Acceso exclusivo para los 18 analistas de la OAC Coro, Dirección
             General y enlaces del ente descentralizado piloto bajo OAuth 2.0, JWT
             y control RBAC.
           </p>
         </div>
 
-        <div className="rounded-[10px] border border-[#F3ECE0]/15 bg-[#3A2F26] px-4 py-3 font-mono text-[11px] text-[#E2D3B8]">
-          TLS 1.3 · RBAC · Firma SUSCERTE · Norma MIO-CNTI
+        <div className="flex flex-col gap-1 border-t border-[#F3ECE0]/12 pt-4">
+          <p className="text-xs text-[#E2D3B8]">
+            OAC Coro · Gobernación del Estado Falcón
+          </p>
+          <p className="font-mono text-[11px] text-[#A89C8E]">
+            TLS 1.3 · RBAC · Firma SUSCERTE · Norma MIO-CNTI
+          </p>
         </div>
       </aside>
 
@@ -107,9 +109,9 @@ export default function AccesoInstitucionalPage() {
         id="main-content"
         className="flex flex-1 items-center justify-center p-5 sm:p-10"
       >
-        <section className="metra-enter w-full max-w-[440px] rounded-2xl border border-[#2A211A]/15 bg-[#FDFBF7] p-6 sm:p-8">
+        <section className="metra-enter surface-card w-full max-w-[440px] rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7] p-6 sm:p-8">
           <div className="flex flex-col gap-1.5">
-            <h2 className="text-[22px] font-semibold text-[#2A211A]">
+            <h2 className="text-[22px] font-medium text-[#2A211A]">
               Acceso institucional
             </h2>
             <p className="text-[13px] text-[#5A4E42]">
@@ -131,7 +133,7 @@ export default function AccesoInstitucionalPage() {
               className={cn(
                 "btn-tactile h-9 rounded-lg text-[13px]",
                 area === "oac"
-                  ? "bg-[#2A211A] font-semibold text-[#F3ECE0]"
+                  ? "btn-primary-dark bg-[#2A211A] font-medium text-[#F3ECE0]"
                   : "text-[#5A4E42] hover:text-[#2A211A]"
               )}
             >
@@ -145,7 +147,7 @@ export default function AccesoInstitucionalPage() {
               className={cn(
                 "btn-tactile h-9 rounded-lg text-[13px]",
                 area === "ente"
-                  ? "bg-[#2A211A] font-semibold text-[#F3ECE0]"
+                  ? "btn-primary-dark bg-[#2A211A] font-medium text-[#F3ECE0]"
                   : "text-[#5A4E42] hover:text-[#2A211A]"
               )}
             >
@@ -157,7 +159,7 @@ export default function AccesoInstitucionalPage() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="login-email"
-                className="text-xs font-semibold text-[#5A4E42]"
+                className="text-xs font-medium text-[#5A4E42]"
               >
                 Correo institucional
               </label>
@@ -167,14 +169,14 @@ export default function AccesoInstitucionalPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-11 rounded-[10px] border border-[#2A211A]/20 bg-[#F3ECE0] px-3.5 font-mono text-[13px] text-[#2A211A]"
+                className="h-11 rounded-[10px] border border-[#2A211A]/15 bg-[#F3ECE0]/60 px-3.5 text-sm text-[#2A211A] hover:border-[#2A211A]/25"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="login-password"
-                className="text-xs font-semibold text-[#5A4E42]"
+                className="text-xs font-medium text-[#5A4E42]"
               >
                 Contraseña
               </label>
@@ -184,14 +186,14 @@ export default function AccesoInstitucionalPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-11 rounded-[10px] border border-[#2A211A]/20 bg-[#F3ECE0] px-3.5 font-mono text-[13px] text-[#2A211A]"
+                className="h-11 rounded-[10px] border border-[#2A211A]/15 bg-[#F3ECE0]/60 px-3.5 text-sm text-[#2A211A] hover:border-[#2A211A]/25"
               />
             </div>
 
             {error ? (
               <div
                 role="alert"
-                className="rounded-lg border border-[#9E2F24]/25 bg-[#F9E4E1] px-3 py-2 text-xs font-semibold text-[#9E2F24]"
+                className="rounded-lg border border-[#9E2F24]/25 bg-[#F9E4E1] px-3 py-2 text-xs font-medium text-[#9E2F24]"
               >
                 {error}
               </div>
@@ -200,20 +202,20 @@ export default function AccesoInstitucionalPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-semibold text-[#F3ECE0] disabled:opacity-60"
+              className="btn-tactile btn-primary-dark inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26] disabled:opacity-60"
             >
-              <ShieldCheck className="size-4 text-[#C69C6D]" strokeWidth={1.75} />
+              <ShieldCheck className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
               {loading ? "Verificando JWT..." : "Iniciar sesión segura"}
             </button>
           </form>
 
           {/* Accesos rápidos de validación piloto */}
-          <details className="mt-4 rounded-[10px] border border-[#2A211A]/10 bg-[#F3ECE0]/70 p-3 text-xs">
-            <summary className="flex cursor-pointer items-center gap-1.5 font-semibold text-[#2A211A]">
-              <KeyRound className="size-3.5 text-[#5A4E42]" strokeWidth={1.75} />
+          <details className="mt-5 border-t border-[#2A211A]/10 pt-4 text-xs">
+            <summary className="flex cursor-pointer items-center gap-2 font-medium text-[#2A211A] hover:text-[#5A4E42]">
+              <KeyRound className="size-4 text-[#5A4E42]" strokeWidth={1.5} />
               Credenciales de validación piloto (clic para rellenar)
             </summary>
-            <div className="mt-2.5 flex flex-col gap-1.5">
+            <div className="mt-3 flex flex-col gap-1.5">
               {DEMO_ACCOUNTS.map((acc) => (
                 <button
                   key={acc.email}
@@ -223,7 +225,7 @@ export default function AccesoInstitucionalPage() {
                     setEmail(acc.email);
                     setPassword("Metra2026!");
                   }}
-                  className="btn-tactile flex items-center justify-between rounded-lg border border-[#2A211A]/10 bg-[#FDFBF7] px-2.5 py-1.5 text-left hover:bg-[#EBE2D2]"
+                  className="btn-tactile flex items-center justify-between rounded-lg border border-[#2A211A]/10 bg-[#F3ECE0]/50 px-3 py-2 text-left hover:bg-[#EBE2D2]"
                 >
                   <span className="font-medium text-[#2A211A]">{acc.label}</span>
                   <span className="font-mono text-[11px] text-[#5A4E42]">
@@ -232,22 +234,22 @@ export default function AccesoInstitucionalPage() {
                 </button>
               ))}
               <p className="pt-1 font-mono text-[11px] text-[#5A4E42]">
-                Clave común piloto: <strong>Metra2026!</strong>
+                Clave común piloto: <strong className="font-semibold text-[#2A211A]">Metra2026!</strong>
               </p>
             </div>
           </details>
 
-          <div className="mt-5 rounded-[10px] border border-[#2A211A]/10 bg-[#F3ECE0] p-3.5 text-xs leading-relaxed text-[#5A4E42]">
+          <div className="mt-4 border-t border-[#2A211A]/10 pt-4 text-xs leading-relaxed text-[#5A4E42]">
             <p>
               ¿Eres ciudadano? No necesitas cuenta ni contraseña para radicar o
               consultar tu trámite con código CUS.
             </p>
             <Link
               href="/"
-              className="mt-1.5 inline-flex items-center gap-1 font-semibold text-[#2A211A] hover:underline"
+              className="mt-2 inline-flex items-center gap-1.5 font-medium text-[#2A211A] hover:underline"
             >
               Ir a la ventanilla pública
-              <ArrowRight className="size-3.5" strokeWidth={1.75} />
+              <ArrowRight className="size-4" strokeWidth={1.5} />
             </Link>
           </div>
         </section>

@@ -6,12 +6,11 @@ import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   CheckCircle2,
-  CloudOff,
   FileText,
+  Lock,
   Paperclip,
   RefreshCw,
   Search,
-  Wifi,
 } from "lucide-react";
 import {
   FALCON_MUNICIPALITIES,
@@ -20,7 +19,7 @@ import {
   type PqrsType,
   type TramiteMateria,
 } from "@metra/crypto";
-import { PublicFooter, PublicNavbar } from "@/components/ui-primitives";
+import { PublicFooter, PublicNavbar, SelectChevron } from "@/components/ui-primitives";
 import {
   enqueueOfflineTramite,
   flushOfflineQueue,
@@ -204,69 +203,38 @@ export default function RadicacionPwaPage() {
 
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 lg:flex-row lg:items-start lg:gap-10 lg:py-10"
+        className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col justify-center gap-8 px-4 py-8 sm:px-8 lg:flex-row lg:items-center lg:gap-16 lg:py-12"
       >
         {/* Columna izquierda: contexto claro y acceso rápido */}
-        <section className="flex flex-col gap-5 lg:w-[380px] lg:shrink-0 lg:pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span
-              role="status"
-              aria-live="polite"
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold",
-                effectiveOnline
-                  ? "bg-[#E5F0E9] text-[#245B3F]"
-                  : "bg-[#F9EEDB] text-[#945B12]"
-              )}
-            >
-              {effectiveOnline ? (
-                <>
-                  <Wifi className="size-3.5" strokeWidth={1.75} />
-                  Sincronizado en línea
-                </>
-              ) : (
-                <>
-                  <CloudOff className="size-3.5" strokeWidth={1.75} />
-                  Modo sin conexión activo
-                </>
-              )}
-            </span>
-
-            <button
-              type="button"
-              onClick={() => setSimulateOffline((v) => !v)}
-              className="btn-tactile rounded-md border border-[#2A211A]/15 bg-[#FDFBF7] px-2.5 py-1 font-mono text-[11px] text-[#5A4E42] hover:bg-[#EBE2D2]"
-            >
-              {simulateOffline ? "Restaurar señal" : "Probar modo offline"}
-            </button>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <h1 className="text-[28px] font-semibold leading-[1.12] text-[#2A211A] sm:text-[34px]">
+        <section className="flex flex-col gap-6 lg:w-[400px] lg:shrink-0">
+          <div className="flex flex-col gap-3">
+            <h1 className="text-[32px] font-medium leading-[1.08] text-[#2A211A] sm:text-[40px]">
               Radica tu trámite desde cualquier municipio
             </h1>
-            <p className="text-[15px] leading-relaxed text-[#5A4E42]">
+            <p className="max-w-[40ch] text-[15px] leading-relaxed text-[#5A4E42]">
               Sin cuentas ni gestores. En menos de un minuto recibes tu Código
               Único de Seguimiento (CUS) con código QR verificable y sello
               criptográfico.
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#2A211A]/12 bg-[#FDFBF7] p-4">
-            <p className="text-xs font-semibold text-[#2A211A]">
+          <div className="border-t border-[#2A211A]/12 pt-5">
+            <p className="text-xs font-medium text-[#5A4E42]">
               ¿Ya tienes un código CUS?
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#5A4E42]">
-              Consulta el avance en tiempo real o prueba con el expediente
-              ejemplo <code className="font-semibold text-[#2A211A]">FAL-2026-894A2C</code>.
             </p>
             <Link
               href="/seguimiento?cus=FAL-2026-894A2C"
-              className="btn-tactile mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-[#2A211A]/20 bg-[#F3ECE0] px-4 text-[13px] font-semibold text-[#2A211A] hover:bg-[#EBE2D2]"
+              className="btn-tactile mt-3 inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-4 text-[13px] font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
             >
-              <Search className="size-4" strokeWidth={1.75} />
+              <Search className="size-4 text-[#5A4E42]" strokeWidth={1.5} />
               Consultar trámite con código CUS
             </Link>
+            <p className="mt-2.5 text-xs text-[#5A4E42]">
+              Ejemplo activo:{" "}
+              <code className="font-mono font-medium text-[#2A211A]">
+                FAL-2026-894A2C
+              </code>
+            </p>
           </div>
 
           {pendingQueue.length > 0 ? (
@@ -276,7 +244,7 @@ export default function RadicacionPwaPage() {
               className="rounded-xl border border-[#C69C6D] bg-[#F9EEDB] p-4 text-xs text-[#2A211A]"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">
+                <span className="font-medium">
                   Cola local: {pendingQueue.length}{" "}
                   {pendingQueue.length === 1
                     ? "solicitud pendiente"
@@ -287,11 +255,11 @@ export default function RadicacionPwaPage() {
                     type="button"
                     onClick={handleManualSync}
                     disabled={syncing}
-                    className="btn-tactile inline-flex items-center gap-1 rounded-lg bg-[#2A211A] px-2.5 py-1.5 font-semibold text-[#F3ECE0]"
+                    className="btn-tactile btn-primary-dark inline-flex items-center gap-1.5 rounded-lg bg-[#2A211A] px-2.5 py-1.5 font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
                   >
                     <RefreshCw
-                      className={cn("size-3", syncing && "animate-spin")}
-                      strokeWidth={1.75}
+                      className={cn("size-4", syncing && "animate-spin")}
+                      strokeWidth={1.5}
                     />
                     {syncing ? "Sincronizando..." : "Sincronizar ahora"}
                   </button>
@@ -307,17 +275,17 @@ export default function RadicacionPwaPage() {
           {syncedNotice ? (
             <div
               role="status"
-              className="rounded-xl border border-[#245B3F]/25 bg-[#E5F0E9] p-3 text-xs font-semibold text-[#245B3F]"
+              className="rounded-xl border border-[#245B3F]/25 bg-[#E5F0E9] p-3 text-xs font-medium text-[#245B3F]"
             >
               {syncedNotice}
             </div>
           ) : null}
         </section>
 
-        {/* Columna derecha: Formulario PWA paso a paso (estilo móvil limpio y accesible) */}
-        <section className="metra-enter w-full max-w-[560px] flex-1 rounded-2xl border border-[#2A211A]/15 bg-[#FDFBF7] p-5 sm:p-7">
-          {/* Indicador de pasos */}
-          <div className="mb-5 flex flex-col gap-2">
+        {/* Columna derecha: Formulario PWA paso a paso */}
+        <section className="metra-enter surface-card w-full max-w-[560px] flex-1 rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7] p-6 sm:p-8">
+          {/* Indicador de pasos + firma de estado vivo */}
+          <div className="mb-6 flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-2" aria-hidden="true">
               {[1, 2, 3].map((idx) => (
                 <div
@@ -329,45 +297,78 @@ export default function RadicacionPwaPage() {
                 />
               ))}
             </div>
-            <div className="flex items-center justify-between font-mono text-[11px] text-[#5A4E42]">
-              <span>Paso {step} de 3 · Nueva solicitud PQRS+T</span>
-              <span>25 municipios · LOPA 15 días hábiles</span>
+            <div className="flex items-center justify-between gap-2 text-xs text-[#5A4E42]">
+              <span className="font-mono tabular-nums">Paso {step} de 3</span>
+              <button
+                type="button"
+                role="status"
+                aria-live="polite"
+                onClick={() => setSimulateOffline((v) => !v)}
+                title={
+                  simulateOffline
+                    ? "Clic para restaurar conectividad"
+                    : "Clic para simular modo sin conexión"
+                }
+                className="btn-tactile inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-[#5A4E42] hover:bg-[#EBE2D2] hover:text-[#2A211A]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-1.5 rounded-full",
+                    effectiveOnline ? "bg-[#245B3F]" : "bg-[#945B12]"
+                  )}
+                />
+                <span>{effectiveOnline ? "En línea" : "Sin conexión"}</span>
+                <span className="hidden text-[11px] text-[#7A6C5D] sm:inline">
+                  {simulateOffline ? "(restaurar)" : "(simular offline)"}
+                </span>
+              </button>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
             {/* Paso 1: Territorio y tipo */}
             <fieldset className={cn("flex flex-col gap-4", step !== 1 && "hidden")}>
-              <legend className="text-lg font-semibold text-[#2A211A]">
+              <legend className="sr-only">
                 1. ¿Desde dónde haces tu trámite?
               </legend>
+              <h2 className="text-lg font-medium leading-snug text-[#2A211A]">
+                1. ¿Desde dónde haces tu trámite?
+              </h2>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="municipio"
-                  className="text-xs font-semibold text-[#5A4E42]"
+                  className="text-xs font-medium text-[#5A4E42]"
                 >
                   Municipio del Estado Falcón
                 </label>
-                <select
-                  id="municipio"
-                  value={municipio}
-                  onChange={(e) => setMunicipio(e.target.value)}
-                  className="h-11 w-full rounded-[10px] border border-[#2A211A]/20 bg-[#F3ECE0] px-3.5 text-sm font-semibold text-[#2A211A]"
-                >
-                  {FALCON_MUNICIPALITIES.map((m) => (
-                    <option key={m.ine} value={m.nombre}>
-                      {m.nombre} ({m.capital})
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    id="municipio"
+                    value={municipio}
+                    onChange={(e) => setMunicipio(e.target.value)}
+                    className="h-11 w-full appearance-none rounded-[10px] border border-[#2A211A]/15 bg-[#F3ECE0]/70 pl-3.5 pr-10 text-sm font-medium text-[#2A211A] hover:border-[#2A211A]/25"
+                  >
+                    {FALCON_MUNICIPALITIES.map((m) => (
+                      <option key={m.ine} value={m.nombre}>
+                        {m.nombre} ({m.capital})
+                      </option>
+                    ))}
+                  </select>
+                  <SelectChevron />
+                </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-semibold text-[#5A4E42]">
+                <span className="text-xs font-medium text-[#5A4E42]">
                   Tipo de solicitud (PQRS+T)
                 </span>
-                <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Tipo de solicitud">
+                <div
+                  className="grid grid-cols-3 gap-2"
+                  role="radiogroup"
+                  aria-label="Tipo de solicitud"
+                >
                   {PQRS_TYPES.map((tipo) => {
                     const active = tipoPqrs === tipo;
                     return (
@@ -378,10 +379,10 @@ export default function RadicacionPwaPage() {
                         aria-checked={active}
                         onClick={() => setTipoPqrs(tipo)}
                         className={cn(
-                          "btn-tactile h-9 rounded-lg px-3.5 text-[13px]",
+                          "btn-tactile h-10 rounded-lg px-2 text-[13px]",
                           active
-                            ? "bg-[#2A211A] font-semibold text-[#F3ECE0]"
-                            : "border border-[#2A211A]/15 bg-[#F3ECE0] text-[#5A4E42] hover:bg-[#EBE2D2]"
+                            ? "btn-primary-dark bg-[#2A211A] font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
+                            : "border border-[#2A211A]/15 bg-[#F3ECE0]/70 text-[#2A211A] hover:bg-[#EBE2D2]"
                         )}
                       >
                         {tipo}
@@ -394,44 +395,50 @@ export default function RadicacionPwaPage() {
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="materia"
-                  className="text-xs font-semibold text-[#5A4E42]"
+                  className="text-xs font-medium text-[#5A4E42]"
                 >
                   Área o materia competente
                 </label>
-                <select
-                  id="materia"
-                  value={materia}
-                  onChange={(e) => setMateria(e.target.value as TramiteMateria)}
-                  className="h-11 w-full rounded-[10px] border border-[#2A211A]/20 bg-[#F3ECE0] px-3.5 text-sm font-medium text-[#2A211A]"
-                >
-                  {TRAMITE_MATERIAS.map((mat) => (
-                    <option key={mat} value={mat}>
-                      {mat}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    id="materia"
+                    value={materia}
+                    onChange={(e) => setMateria(e.target.value as TramiteMateria)}
+                    className="h-11 w-full appearance-none rounded-[10px] border border-[#2A211A]/15 bg-[#F3ECE0]/70 pl-3.5 pr-10 text-sm font-medium text-[#2A211A] hover:border-[#2A211A]/25"
+                  >
+                    {TRAMITE_MATERIAS.map((mat) => (
+                      <option key={mat} value={mat}>
+                        {mat}
+                      </option>
+                    ))}
+                  </select>
+                  <SelectChevron />
+                </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="btn-tactile mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-semibold text-[#F3ECE0]"
+                className="btn-tactile btn-primary-dark mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
               >
                 Continuar al detalle
-                <ArrowRight className="size-4" strokeWidth={1.75} />
+                <ArrowRight className="size-4" strokeWidth={1.5} />
               </button>
             </fieldset>
 
             {/* Paso 2: Asunto, descripción y recaudos */}
             <fieldset className={cn("flex flex-col gap-4", step !== 2 && "hidden")}>
-              <legend className="text-lg font-semibold text-[#2A211A]">
+              <legend className="sr-only">
                 2. Describe brevemente tu solicitud
               </legend>
+              <h2 className="text-lg font-medium leading-snug text-[#2A211A]">
+                2. Describe brevemente tu solicitud
+              </h2>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="asunto"
-                  className="text-xs font-semibold text-[#5A4E42]"
+                  className="text-xs font-medium text-[#5A4E42]"
                 >
                   Asunto breve
                 </label>
@@ -442,14 +449,14 @@ export default function RadicacionPwaPage() {
                   value={asunto}
                   onChange={(e) => setAsunto(e.target.value)}
                   placeholder="Ej. Apoyo con insumo médico ambulatorio"
-                  className="h-11 w-full rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-3.5 text-sm text-[#2A211A] placeholder:text-[#7A6C5D]"
+                  className="h-11 w-full rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-3.5 text-sm text-[#2A211A] placeholder:text-[#7A6C5D] hover:border-[#2A211A]/25"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="descripcion"
-                  className="text-xs font-semibold text-[#5A4E42]"
+                  className="text-xs font-medium text-[#5A4E42]"
                 >
                   Explicación en tus palabras
                 </label>
@@ -459,31 +466,31 @@ export default function RadicacionPwaPage() {
                   required
                   value={descripcion}
                   onChange={(e) => setDescripcion(e.target.value)}
-                  placeholder="Indica qué necesitas y en qué parroquia o sector te encuentras."
-                  className="w-full rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] p-3 text-sm leading-relaxed text-[#2A211A] placeholder:text-[#7A6C5D]"
+                  placeholder="Indica qué necesitas y en qué parroquia o sector te encuentras"
+                  className="w-full rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] p-3 text-sm leading-relaxed text-[#2A211A] placeholder:text-[#7A6C5D] hover:border-[#2A211A]/25"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="recaudo"
-                  className="text-xs font-semibold text-[#5A4E42]"
+                  className="text-xs font-medium text-[#5A4E42]"
                 >
                   Recaudos opcionales (cola ligera offline)
                 </label>
                 <label
                   htmlFor="recaudo"
-                  className="btn-tactile flex cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-[#C69C6D] bg-[#F3ECE0] p-3"
+                  className="btn-tactile flex cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-[#C69C6D] bg-[#F3ECE0]/60 p-3 hover:bg-[#EBE2D2]/70"
                 >
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#C69C6D] text-[#2A211A]">
                     {recaudos.length > 0 ? (
-                      <FileText className="size-4" strokeWidth={1.75} />
+                      <FileText className="size-4" strokeWidth={1.5} />
                     ) : (
-                      <Paperclip className="size-4" strokeWidth={1.75} />
+                      <Paperclip className="size-4" strokeWidth={1.5} />
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-semibold text-[#2A211A]">
+                    <span className="block truncate text-[13px] font-medium text-[#2A211A]">
                       {recaudos[0]?.nombre || "Adjuntar informe, récipe o constancia (PDF / foto)"}
                     </span>
                     <span className="block text-[11px] text-[#5A4E42]">
@@ -502,36 +509,39 @@ export default function RadicacionPwaPage() {
                 </label>
               </div>
 
-              <div className="flex gap-2.5 pt-1">
+              <div className="flex gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="btn-tactile h-11 flex-1 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-4 text-sm font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
+                  className="btn-tactile h-11 flex-1 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-4 text-sm font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
                 >
                   Atrás
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="btn-tactile inline-flex h-11 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-4 text-sm font-semibold text-[#F3ECE0]"
+                  className="btn-tactile btn-primary-dark inline-flex h-11 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-4 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
                 >
                   Continuar a datos de contacto
-                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                  <ArrowRight className="size-4" strokeWidth={1.5} />
                 </button>
               </div>
             </fieldset>
 
             {/* Paso 3: Datos protegidos por Data Masking y canal */}
             <fieldset className={cn("flex flex-col gap-4", step !== 3 && "hidden")}>
-              <legend className="text-lg font-semibold text-[#2A211A]">
+              <legend className="sr-only">
                 3. Datos protegidos para tu comprobante
               </legend>
+              <h2 className="text-lg font-medium leading-snug text-[#2A211A]">
+                3. Datos protegidos para tu comprobante
+              </h2>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="nombre"
-                    className="text-xs font-semibold text-[#5A4E42]"
+                    className="text-xs font-medium text-[#5A4E42]"
                   >
                     Nombre y apellido
                   </label>
@@ -542,13 +552,13 @@ export default function RadicacionPwaPage() {
                     value={solicitanteNombre}
                     onChange={(e) => setSolicitanteNombre(e.target.value)}
                     placeholder="Ej. María Vargas"
-                    className="h-11 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-3.5 text-sm text-[#2A211A]"
+                    className="h-11 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-3.5 text-sm text-[#2A211A] placeholder:text-[#7A6C5D] hover:border-[#2A211A]/25"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="cedula"
-                    className="text-xs font-semibold text-[#5A4E42]"
+                    className="text-xs font-medium text-[#5A4E42]"
                   >
                     Cédula de identidad
                   </label>
@@ -559,7 +569,7 @@ export default function RadicacionPwaPage() {
                     value={solicitanteCedula}
                     onChange={(e) => setSolicitanteCedula(e.target.value)}
                     placeholder="Ej. V-16482910"
-                    className="h-11 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-3.5 font-mono text-sm text-[#2A211A]"
+                    className="h-11 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-3.5 font-mono text-sm text-[#2A211A] placeholder:text-[#7A6C5D] hover:border-[#2A211A]/25"
                   />
                 </div>
               </div>
@@ -567,7 +577,7 @@ export default function RadicacionPwaPage() {
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="contacto"
-                  className="text-xs font-semibold text-[#5A4E42]"
+                  className="text-xs font-medium text-[#5A4E42]"
                 >
                   Teléfono o correo para notificaciones
                 </label>
@@ -578,55 +588,61 @@ export default function RadicacionPwaPage() {
                   value={solicitanteContacto}
                   onChange={(e) => setSolicitanteContacto(e.target.value)}
                   placeholder="Ej. +58 412-6801122"
-                  className="h-11 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-3.5 text-sm text-[#2A211A]"
+                  className="h-11 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-3.5 text-sm text-[#2A211A] placeholder:text-[#7A6C5D] hover:border-[#2A211A]/25"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="canal"
-                  className="text-xs font-semibold text-[#5A4E42]"
+                  className="text-xs font-medium text-[#5A4E42]"
                 >
                   Modalidad de atención
                 </label>
-                <select
-                  id="canal"
-                  value={canalOrigen}
-                  onChange={(e) =>
-                    setCanalOrigen(
-                      e.target.value as
-                        | "pwa_ciudadano"
-                        | "taquilla_oac"
-                        | "vocero_comunal"
-                    )
-                  }
-                  className="h-11 rounded-[10px] border border-[#2A211A]/20 bg-[#F3ECE0] px-3.5 text-sm text-[#2A211A]"
-                >
-                  <option value="pwa_ciudadano">Autogestión desde mi teléfono (PWA)</option>
-                  <option value="vocero_comunal">Con apoyo de Vocero Comunal</option>
-                  <option value="taquilla_oac">Atención híbrida asistida en taquilla OAC</option>
-                </select>
+                <div className="relative">
+                  <select
+                    id="canal"
+                    value={canalOrigen}
+                    onChange={(e) =>
+                      setCanalOrigen(
+                        e.target.value as
+                          | "pwa_ciudadano"
+                          | "taquilla_oac"
+                          | "vocero_comunal"
+                      )
+                    }
+                    className="h-11 w-full appearance-none rounded-[10px] border border-[#2A211A]/15 bg-[#F3ECE0]/70 pl-3.5 pr-10 text-sm text-[#2A211A] hover:border-[#2A211A]/25"
+                  >
+                    <option value="pwa_ciudadano">Autogestión desde mi teléfono (PWA)</option>
+                    <option value="vocero_comunal">Con apoyo de Vocero Comunal</option>
+                    <option value="taquilla_oac">Atención híbrida asistida en taquilla OAC</option>
+                  </select>
+                  <SelectChevron />
+                </div>
               </div>
 
-              <div className="rounded-[10px] bg-[#EBE2D2] p-3 text-xs leading-relaxed text-[#5A4E42]">
-                Privacidad por diseño: tu cédula y teléfono se cifran mediante hash
-                SHA-256 y nunca se muestran en consultas públicas.
+              <div className="flex items-start gap-2 border-t border-[#2A211A]/10 pt-3 text-xs leading-relaxed text-[#5A4E42]">
+                <Lock className="mt-0.5 size-4 shrink-0 text-[#5A4E42]" strokeWidth={1.5} />
+                <p>
+                  Privacidad por diseño: tu cédula y teléfono se cifran mediante hash
+                  SHA-256 y nunca se muestran en consultas públicas.
+                </p>
               </div>
 
-              <div className="flex gap-2.5 pt-1">
+              <div className="flex gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="btn-tactile h-12 flex-1 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-4 text-sm font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
+                  className="btn-tactile h-12 flex-1 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-4 text-sm font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
                 >
                   Atrás
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-tactile inline-flex h-12 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-semibold text-[#F3ECE0] disabled:opacity-60"
+                  className="btn-tactile btn-primary-dark inline-flex h-12 flex-[2] items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26] disabled:opacity-60"
                 >
-                  <CheckCircle2 className="size-4 text-[#C69C6D]" strokeWidth={1.75} />
+                  <CheckCircle2 className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
                   {submitting
                     ? "Emitiendo CUS..."
                     : effectiveOnline

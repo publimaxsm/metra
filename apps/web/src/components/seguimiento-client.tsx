@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, Lock, Search, ShieldCheck } from "lucide-react";
 import type { LopaEvaluation, TramiteFase } from "@metra/crypto";
-import { PublicFooter, PublicNavbar } from "@/components/ui-primitives";
+import { PublicFooter, PublicNavbar, SkeletonBlock } from "@/components/ui-primitives";
 import { cn, formatShortDateUtc } from "@/lib/utils";
 
 interface TrackingEvent {
@@ -115,13 +115,13 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
         id="main-content"
         className="mx-auto flex w-full max-w-[680px] flex-1 flex-col gap-5 px-4 py-6 sm:py-10"
       >
-        <div className="flex flex-col gap-1">
-          <h1 className="text-[26px] font-semibold leading-tight text-[#2A211A] sm:text-[32px]">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-[28px] font-medium leading-tight text-[#2A211A] sm:text-[32px]">
             Seguimiento de expediente
           </h1>
           <p className="text-sm text-[#5A4E42]">
             Consulta pública en menos de 2 segundos usando tu Código Único de
-            Seguimiento (CUS).
+            Seguimiento (CUS)
           </p>
         </div>
 
@@ -135,15 +135,15 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value.toUpperCase())}
-            placeholder="Ej. FAL-2026-894A2C"
-            className="h-12 flex-1 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-3.5 font-mono text-sm font-semibold text-[#2A211A]"
+            placeholder="FAL-2026-894A2C"
+            className="h-12 flex-1 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-3.5 font-mono text-sm font-medium text-[#2A211A] placeholder:text-[#7A6C5D] hover:border-[#2A211A]/25"
           />
           <button
             type="submit"
             disabled={loading}
-            className="btn-tactile inline-flex h-12 items-center gap-2 rounded-[10px] bg-[#C69C6D] px-5 text-sm font-semibold text-[#2A211A]"
+            className="btn-tactile inline-flex h-12 items-center gap-2 rounded-[10px] bg-[#C69C6D] px-5 text-sm font-semibold text-[#2A211A] hover:bg-[#BA8F5F] disabled:opacity-60"
           >
-            <Search className="size-4" strokeWidth={1.75} />
+            <Search className="size-4" strokeWidth={1.5} />
             Buscar
           </button>
         </form>
@@ -151,25 +151,54 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#5A4E42]">
           <span>Ejemplos activos:</span>
           {["FAL-2026-894A2C", "FAL-2026-3B6C9A", "FAL-2026-51B9E2", "FAL-2026-D2E815"].map(
-            (sample) => (
-              <button
-                key={sample}
-                type="button"
-                onClick={() => {
-                  setQuery(sample);
-                  void fetchStatus(sample);
-                }}
-                className="btn-tactile rounded-md border border-[#2A211A]/15 bg-[#FDFBF7] px-2.5 py-1 font-mono text-[11px] font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
-              >
-                {sample}
-              </button>
-            )
+            (sample) => {
+              const selected = query.trim().toUpperCase() === sample;
+              return (
+                <button
+                  key={sample}
+                  type="button"
+                  onClick={() => {
+                    setQuery(sample);
+                    void fetchStatus(sample);
+                  }}
+                  className={cn(
+                    "btn-tactile rounded-md border px-2.5 py-1 font-mono text-[11px]",
+                    selected
+                      ? "border-[#2A211A]/35 bg-[#EBE2D2] font-semibold text-[#2A211A]"
+                      : "border-[#2A211A]/12 bg-[#FDFBF7] font-normal text-[#5A4E42] hover:bg-[#EBE2D2] hover:text-[#2A211A]"
+                  )}
+                >
+                  {sample}
+                </button>
+              );
+            }
           )}
         </div>
 
         {loading ? (
-          <div className="rounded-2xl border border-[#2A211A]/15 bg-[#FDFBF7] p-8 text-center text-sm text-[#5A4E42]">
-            Consultando trazabilidad criptográfica...
+          <div
+            aria-busy="true"
+            aria-label="Consultando trazabilidad del expediente"
+            className="flex flex-col gap-4"
+          >
+            <div className="rounded-2xl bg-[#2A211A] p-6">
+              <div className="h-3.5 w-48 rounded bg-[#3A2F26]" />
+              <div className="mt-3 h-7 w-44 rounded bg-[#3A2F26]" />
+              <div className="mt-2 h-4 w-72 max-w-full rounded bg-[#3A2F26]" />
+              <div className="mt-6 h-2 w-full rounded-full bg-[#3A2F26]" />
+            </div>
+            <div className="surface-card flex flex-col gap-4 rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7] p-6">
+              <SkeletonBlock className="h-5 w-48" />
+              {[0, 1, 2, 3].map((row) => (
+                <div key={row} className="flex items-start gap-3">
+                  <SkeletonBlock className="size-5 shrink-0 rounded-full" />
+                  <div className="flex flex-1 flex-col gap-1.5">
+                    <SkeletonBlock className="h-3.5 w-44" />
+                    <SkeletonBlock className="h-3 w-full max-w-[360px]" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : error ? (
           <div
@@ -183,11 +212,11 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
             {/* Tarjeta Espresso Estado Principal */}
             <section className="rounded-2xl bg-[#2A211A] p-6 text-[#F3ECE0]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#C69C6D]">
-                  <ShieldCheck className="size-3.5" strokeWidth={1.75} />
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C69C6D]">
+                  <ShieldCheck className="size-4" strokeWidth={1.5} />
                   {data.hmacValido
-                    ? "EXPEDIENTE VERIFICADO · DATOS PROTEGIDOS"
-                    : "EXPEDIENTE REGISTRADO"}
+                    ? "Expediente verificado · Datos protegidos"
+                    : "Expediente registrado"}
                 </span>
                 <Link
                   href={`/comprobante/${encodeURIComponent(data.cus)}`}
@@ -197,17 +226,17 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
                 </Link>
               </div>
 
-              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#F3ECE0]">
+              <p className="mt-2.5 font-mono text-2xl font-medium tracking-tight text-[#F3ECE0]">
                 {data.cus}
               </p>
               <p className="mt-1 text-sm text-[#E2D3B8]">
-                {data.tipoPqrs} · {data.materia} &nbsp;·&nbsp; Municipio{" "}
-                {data.municipio} &nbsp;·&nbsp; {data.dependenciaActual}
+                {data.tipoPqrs} · {data.materia} · Municipio {data.municipio} ·{" "}
+                {data.dependenciaActual}
               </p>
 
               {/* Progreso LOPA */}
               <div className="mt-5 flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-[#F3ECE0]">
                     Plazo legal LOPA · Día{" "}
                     <span className="font-mono tabular-nums">
@@ -217,7 +246,7 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
                   </span>
                   <span
                     className={cn(
-                      "font-semibold",
+                      "inline-flex items-center gap-1.5 font-medium tabular-nums",
                       data.lopa.status === "verde"
                         ? "text-[#86D1A6]"
                         : data.lopa.status === "amarillo"
@@ -225,21 +254,34 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
                         : "text-[#F59B92]"
                     )}
                   >
-                    ● {data.lopa.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        data.lopa.status === "verde"
+                          ? "bg-[#86D1A6]"
+                          : data.lopa.status === "amarillo"
+                          ? "bg-[#F5C16C]"
+                          : "bg-[#F59B92]"
+                      )}
+                    />
+                    {data.lopa.label}
                   </span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#3A2F26]">
                   <div
-                    className="h-full rounded-full bg-[#C69C6D] transition-[width] duration-300"
-                    style={{ width: `${data.lopa.porcentaje}%` }}
+                    className="h-full w-full origin-left rounded-full bg-[#C69C6D] transition-transform duration-300"
+                    style={{
+                      transform: `scaleX(${Math.max(0, Math.min(100, data.lopa.porcentaje)) / 100})`,
+                    }}
                   />
                 </div>
               </div>
             </section>
 
             {/* Línea de tiempo ciudadana */}
-            <section className="rounded-2xl border border-[#2A211A]/15 bg-[#FDFBF7] p-6">
-              <h2 className="text-base font-semibold text-[#2A211A]">
+            <section className="surface-card rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7] p-6">
+              <h2 className="text-base font-medium text-[#2A211A]">
                 Recorrido del expediente
               </h2>
 
@@ -276,7 +318,7 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
                             : "bg-[#E2D3B8] text-[#5A4E42]"
                         )}
                       >
-                        {done ? <Check className="size-3" strokeWidth={2.5} /> : null}
+                        {done ? <Check className="size-3" strokeWidth={2} /> : null}
                       </span>
 
                       <div className="min-w-0 flex-1">
@@ -284,8 +326,8 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
                           className={cn(
                             "text-[13px]",
                             done || active
-                              ? "font-semibold text-[#2A211A]"
-                              : "font-medium text-[#7A6C5D]"
+                              ? "font-medium text-[#2A211A]"
+                              : "font-normal text-[#7A6C5D]"
                           )}
                         >
                           {stage.title}
@@ -303,18 +345,20 @@ export function SeguimientoClient({ initialCus }: { initialCus?: string }) {
               </ol>
 
               {data.observacionPublica ? (
-                <div className="mt-4 rounded-xl bg-[#F3ECE0] p-3.5 text-xs text-[#2A211A]">
-                  <span className="font-semibold">Última actualización oficial: </span>
+                <div className="mt-4 border-t border-[#2A211A]/10 pt-4 text-xs leading-relaxed text-[#2A211A]">
+                  <span className="font-medium">Última actualización oficial: </span>
                   <span className="text-[#5A4E42]">{data.observacionPublica}</span>
                 </div>
               ) : null}
             </section>
 
             {/* Privacidad por diseño */}
-            <div className="flex items-start gap-2.5 rounded-xl bg-[#EBE2D2] p-3.5 text-xs leading-relaxed text-[#5A4E42]">
-              <Lock className="mt-0.5 size-4 shrink-0 text-[#2A211A]" strokeWidth={1.75} />
+            <div className="flex items-start gap-2.5 border-t border-[#2A211A]/10 px-1 pt-4 text-xs leading-relaxed text-[#5A4E42]">
+              <Lock className="mt-0.5 size-4 shrink-0 text-[#5A4E42]" strokeWidth={1.5} />
               <p>
-                <strong className="text-[#2A211A]">Privacidad por diseño (Data Masking):</strong>{" "}
+                <strong className="font-medium text-[#2A211A]">
+                  Privacidad por diseño (Data Masking):
+                </strong>{" "}
                 Tu cédula, teléfono y anexos médicos están cifrados en PostgreSQL y
                 nunca se exponen en consultas públicas. Sello:{" "}
                 <code className="font-mono text-[#2A211A]">{data.hmacTruncado}</code>.

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import type { LopaEvaluation } from "@metra/crypto";
 import { MetraLogo } from "@/components/metra-logo";
-import { LopaBadge, PublicFooter, PublicNavbar } from "@/components/ui-primitives";
+import { LopaBadge, PublicFooter, PublicNavbar, SkeletonBlock } from "@/components/ui-primitives";
 import { formatShortDateUtc } from "@/lib/utils";
 
 interface ComprobanteData {
@@ -80,9 +80,9 @@ export function ComprobanteClient({ cus }: { cus: string }) {
         <div className="no-print flex items-center justify-between">
           <Link
             href="/"
-            className="btn-tactile inline-flex items-center gap-1.5 text-sm font-semibold text-[#2A211A]"
+            className="btn-tactile inline-flex items-center gap-1.5 text-sm font-medium text-[#2A211A] hover:text-[#5A4E42]"
           >
-            <ArrowLeft className="size-4" strokeWidth={1.75} />
+            <ArrowLeft className="size-4" strokeWidth={1.5} />
             Nueva solicitud
           </Link>
           <span className="font-mono text-xs text-[#5A4E42]">
@@ -95,28 +95,48 @@ export function ComprobanteClient({ cus }: { cus: string }) {
             role="alert"
             className="rounded-2xl border border-[#9E2F24]/25 bg-[#F9E4E1] p-6 text-sm text-[#9E2F24]"
           >
-            <p className="font-semibold">{error}</p>
+            <p className="font-medium">{error}</p>
             <Link
               href="/seguimiento"
-              className="mt-3 inline-flex font-semibold text-[#2A211A] underline"
+              className="mt-3 inline-flex font-medium text-[#2A211A] underline"
             >
               Ir al buscador por CUS
             </Link>
           </div>
         ) : !data ? (
-          <div className="rounded-2xl border border-[#2A211A]/15 bg-[#FDFBF7] p-8 text-center text-sm text-[#5A4E42]">
-            Cargando sello criptográfico y código QR...
+          <div
+            aria-busy="true"
+            aria-label="Cargando comprobante oficial"
+            className="surface-card flex flex-col gap-5 rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7] p-6"
+          >
+            <div className="flex items-center justify-between">
+              <SkeletonBlock className="h-4 w-24" />
+              <SkeletonBlock className="h-3.5 w-28" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <SkeletonBlock className="h-3 w-40" />
+              <SkeletonBlock className="h-8 w-52" />
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-1 flex-col gap-3">
+                <SkeletonBlock className="h-4 w-44" />
+                <SkeletonBlock className="h-4 w-36" />
+                <SkeletonBlock className="h-4 w-32" />
+              </div>
+              <SkeletonBlock className="size-28 shrink-0 rounded-xl" />
+            </div>
+            <hr className="border-[#2A211A]/10" />
+            <SkeletonBlock className="h-4 w-64" />
           </div>
         ) : (
           <div className="metra-enter flex flex-col gap-4">
             {/* Tarjeta Comprobante Oficial */}
-            <article className="print-card overflow-hidden rounded-2xl border border-[#2A211A]/15 bg-[#FDFBF7]">
-              <div className="h-1.5 w-full bg-[#C69C6D]" aria-hidden="true" />
+            <article className="print-card surface-card overflow-hidden rounded-2xl border border-[#2A211A]/12 bg-[#FDFBF7]">
               <div className="flex flex-col gap-5 p-6">
                 <div className="flex items-center justify-between gap-3">
                   <MetraLogo variant="espresso" height={15} />
                   <span className="font-mono text-[11px] text-[#5A4E42]">
-                    OAC FALCÓN · PQRS+T
+                    OAC Falcón · PQRS+T
                   </span>
                 </div>
 
@@ -124,7 +144,7 @@ export function ComprobanteClient({ cus }: { cus: string }) {
                   <p className="text-xs text-[#5A4E42]">
                     Código Único de Seguimiento
                   </p>
-                  <p className="mt-0.5 font-mono text-2xl font-semibold tracking-tight text-[#2A211A] sm:text-[26px]">
+                  <p className="mt-0.5 font-mono text-2xl font-medium tracking-tight text-[#2A211A] sm:text-[26px]">
                     {data.cus}
                   </p>
                 </div>
@@ -133,13 +153,13 @@ export function ComprobanteClient({ cus }: { cus: string }) {
                   <dl className="flex flex-col gap-2.5 text-[13px]">
                     <div>
                       <dt className="text-[11px] text-[#5A4E42]">Tipo y materia</dt>
-                      <dd className="font-semibold text-[#2A211A]">
+                      <dd className="font-medium text-[#2A211A]">
                         {data.tipoPqrs} · {data.materia}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[11px] text-[#5A4E42]">Municipio origen</dt>
-                      <dd className="font-semibold text-[#2A211A]">
+                      <dd className="font-medium text-[#2A211A]">
                         {data.municipio} (INE {data.municipioIne})
                       </dd>
                     </div>
@@ -167,9 +187,9 @@ export function ComprobanteClient({ cus }: { cus: string }) {
 
                 <hr className="border-[#2A211A]/10" />
 
-                <div className="rounded-lg bg-[#F3ECE0] p-3.5">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#2A211A]">
-                    <ShieldCheck className="size-4 text-[#245B3F]" strokeWidth={1.75} />
+                <div className="pt-1">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-[#2A211A]">
+                    <ShieldCheck className="size-4 text-[#245B3F]" strokeWidth={1.5} />
                     <span>
                       Sello HMAC-SHA256 ·{" "}
                       {data.hmacValido ? "Integridad verificada" : "En revisión"}
@@ -182,8 +202,8 @@ export function ComprobanteClient({ cus }: { cus: string }) {
               </div>
             </article>
 
-            <div className="no-print rounded-xl bg-[#EBE2D2] p-4 text-xs leading-relaxed text-[#5A4E42]">
-              <p className="font-semibold text-[#2A211A]">
+            <div className="no-print border-t border-[#2A211A]/10 px-1 pt-4 text-xs leading-relaxed text-[#5A4E42]">
+              <p className="font-medium text-[#2A211A]">
                 Atención asistida en taquilla OAC
               </p>
               <p className="mt-1">
@@ -196,9 +216,9 @@ export function ComprobanteClient({ cus }: { cus: string }) {
               <button
                 type="button"
                 onClick={handlePrintPdf}
-                className="btn-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-semibold text-[#F3ECE0]"
+                className="btn-tactile btn-primary-dark inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#2A211A] px-5 text-sm font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
               >
-                <Printer className="size-4 text-[#C69C6D]" strokeWidth={1.75} />
+                <Printer className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
                 Descargar o imprimir comprobante PDF
               </button>
 
@@ -207,17 +227,17 @@ export function ComprobanteClient({ cus }: { cus: string }) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-tactile inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-[#C69C6D] px-4 text-[13px] font-semibold text-[#2A211A]"
+                  className="btn-tactile inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-[#C69C6D] px-4 text-[13px] font-semibold text-[#2A211A] hover:bg-[#BA8F5F]"
                 >
-                  <Share2 className="size-4" strokeWidth={1.75} />
+                  <Share2 className="size-4" strokeWidth={1.5} />
                   Enviar WhatsApp
                 </a>
                 <Link
                   href={`/seguimiento?cus=${encodeURIComponent(data.cus)}`}
-                  className="btn-tactile inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-[#2A211A]/20 bg-[#FDFBF7] px-4 text-[13px] font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
+                  className="btn-tactile inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-[#2A211A]/15 bg-[#FDFBF7] px-4 text-[13px] font-medium text-[#2A211A] hover:bg-[#EBE2D2]"
                 >
                   Ver seguimiento
-                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                  <ArrowRight className="size-4" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>

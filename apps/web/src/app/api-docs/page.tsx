@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { PublicFooter, PublicNavbar } from "@/components/ui-primitives";
+import { PublicFooter, PublicNavbar, SkeletonBlock } from "@/components/ui-primitives";
 
 interface OpenApiSpec {
   openapi: string;
@@ -30,7 +30,7 @@ export default function ApiDocsPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-[28px] font-semibold text-[#2A211A]">
+            <h1 className="text-[28px] font-medium text-[#2A211A]">
               {spec?.info.title ?? "API RESTful de Interoperabilidad MIO"}
             </h1>
             <p className="mt-1 max-w-2xl text-sm text-[#5A4E42]">
@@ -43,10 +43,10 @@ export default function ApiDocsPage() {
             href="/api/v1/openapi.json"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-tactile inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#2A211A] px-4 font-mono text-xs font-semibold text-[#F3ECE0]"
+            className="btn-tactile btn-primary-dark inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#2A211A] px-4 font-mono text-xs font-medium text-[#F3ECE0] hover:bg-[#3A2F26]"
           >
             Ver JSON OpenAPI 3.1
-            <ExternalLink className="size-3.5 text-[#C69C6D]" strokeWidth={1.75} />
+            <ExternalLink className="size-4 text-[#C69C6D]" strokeWidth={1.5} />
           </a>
         </div>
 
@@ -56,13 +56,13 @@ export default function ApiDocsPage() {
                 Object.entries(methods).map(([method, meta]) => (
                   <div
                     key={`${method}-${path}`}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2A211A]/12 bg-[#FDFBF7] px-5 py-4"
+                    className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2A211A]/12 bg-[#FDFBF7] px-5 py-4"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="rounded-md bg-[#2A211A] px-2.5 py-1 font-mono text-xs font-semibold uppercase text-[#C69C6D]">
+                      <span className="rounded-md bg-[#2A211A] px-2.5 py-1 font-mono text-xs font-medium uppercase text-[#C69C6D]">
                         {method}
                       </span>
-                      <code className="font-mono text-sm font-semibold text-[#2A211A]">
+                      <code className="font-mono text-sm font-medium text-[#2A211A]">
                         {path}
                       </code>
                     </div>
@@ -70,7 +70,19 @@ export default function ApiDocsPage() {
                   </div>
                 ))
               )
-            : null}
+            : [0, 1, 2, 3, 4].map((row) => (
+                <div
+                  key={row}
+                  aria-hidden="true"
+                  className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2A211A]/12 bg-[#FDFBF7] px-5 py-4"
+                >
+                  <div className="flex items-center gap-3">
+                    <SkeletonBlock className="h-6 w-14" />
+                    <SkeletonBlock className="h-4 w-52" />
+                  </div>
+                  <SkeletonBlock className="h-3.5 w-48" />
+                </div>
+              ))}
         </div>
       </main>
 
